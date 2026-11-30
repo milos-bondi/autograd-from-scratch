@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Ambienti virtuali
+.venv/
+venv/
+
+# Dati e modelli (troppo grandi per GitHub)
+data/*
+!data/.gitkeep
+*.pt
+*.pth
+*.npz
+
+# Notebook e IDE
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+
+# Grafici del grafo generati
+*.dot
