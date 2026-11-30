@@ -42,5 +42,4 @@ notebooks/      esplorazione
 results/        grafici e metriche
 ```
 
-## Cosa ho imparato
-_Da scrivere alla fine del progetto._
+
