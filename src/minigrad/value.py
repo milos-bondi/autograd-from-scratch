@@ -7,9 +7,6 @@ Ogni Value conosce:
 - _op:       l'operazione che lo ha prodotto ("+", "*", "tanh", ...)
 - _backward: una funzione che propaga self.grad verso i figli
 """
-import math
-
-
 class Value:
     def __init__(self, data, _children=(), _op="", label=""):
         self.data = float(data)
@@ -35,8 +32,4 @@ class Value:
         return self*other
     
 
-
-value = Value(data=3, label="a")
-test = 3
-print(test*value)
 
