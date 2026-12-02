@@ -17,15 +17,32 @@ class Value:
         self.label = label
     def __repr__(self):
         return f"Value(data={self.data:.4f}, grad={self.grad:.4f})"
+
     def __add__(self, other):
         if not isinstance(other, Value):
             other = Value(data=other)
-        return Value(data=self.data+other.data, _children=(self, other), _op = "+")
+        out = Value(data=self.data+other.data, _children=(self, other), _op = "+")
 
+        def _backward():
+            self.grad += out.grad
+            other.grad += out.grad
+
+        out._backward = _backward
+        return out
+    
     def __mul__(self, other):
         if not isinstance(other, Value):
             other = Value(data=other)
-        return Value(data=self.data*other.data, _children = (self, other), _op = "*")
+        out = Value(data=self.data*other.data, _children = (self, other), _op = "*")
+
+        def _backward():
+            self.grad += out.grad*other.data
+            other.grad += out.grad*self.data
+
+        out._backward = _backward
+        return out
+
+    
     def __radd__(self, other):
         return self + other
     def __rmul__(self, other):
