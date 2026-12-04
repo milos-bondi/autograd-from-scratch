@@ -1,4 +1,4 @@
-"""Esercizio 6 · Neuron, Layer, MLP e SGD."""
+"""Milestone 6: neurons, layers, multilayer perceptrons, and SGD."""
 import random
 
 from minigrad.nn import MLP, Layer, Neuron

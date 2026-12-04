@@ -1,29 +1,27 @@
-"""Visualizzazione del grafo computazionale in formato DOT (Graphviz)."""
+"""Export computation graphs in Graphviz DOT format."""
 from minigrad.value import Value
 
 def collect(root):
-    """Ritorna (nodes, edges): tutti i Value raggiungibili da root e le coppie (figlio, genitore)."""
+    """Return graph nodes and directed child-to-parent edges reachable from root."""
     if not isinstance(root, Value):
         raise TypeError(f"{root} has no DAG")
-    nodes: set[Value] = set() 
+    nodes: set[Value] = set()
     arcs: set[tuple[Value, Value]] = set()
-    def visit(v:Value):
-        if v in nodes:
-              return
-        nodes.add(v)
 
-        for neighbour in v._prev:
-          if (neighbour, v) in arcs:
-              return
-          arcs.add((neighbour,v))
-          visit(neighbour)
+    def visit(value: Value):
+        if value in nodes:
+            return
+        nodes.add(value)
+        for child in value._prev:
+            arcs.add((child, value))
+            visit(child)
 
     visit(root)
     return nodes, arcs
             
                 
 def to_dot(root) -> str:
-    """Ritorna una stringa in linguaggio DOT che descrive il grafo di root."""
+    """Return a DOT string describing the computation graph rooted at ``root``."""
     nodes, edges = collect(root)
     lines = ["digraph G {", "  rankdir=LR;"]
 

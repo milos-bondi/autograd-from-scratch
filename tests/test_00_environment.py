@@ -1,4 +1,4 @@
-"""Verifica che l'ambiente sia installato correttamente. Deve essere verde subito."""
+"""Check that the development environment and core dependencies are available."""
 
 
 def test_numpy():

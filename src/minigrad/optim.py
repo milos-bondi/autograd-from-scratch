@@ -1,4 +1,4 @@
-"""Ottimizzatori."""
+"""Optimization algorithms for trainable parameters."""
 
 
 class SGD:
@@ -7,11 +7,11 @@ class SGD:
         self.lr = lr
 
     def step(self):
-        """Aggiorna ogni parametro: data -= lr * grad"""
+        """Apply one gradient descent update to every parameter."""
         for p in self.params:
             p.data -= self.lr * p.grad
 
     def zero_grad(self):
-        """Azzera il gradiente di tutti i parametri."""
+        """Clear accumulated gradients before the next backward pass."""
         for p in self.params:
             p.grad = 0.0

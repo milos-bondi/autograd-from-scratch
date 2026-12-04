@@ -1,7 +1,7 @@
 [project]
 name = "autograd-from-scratch"
 version = "0.1.0"
-description = "Un motore di differenziazione automatica scritto da zero, da scalari a tensori"
+description = "An automatic differentiation engine built from scratch, from scalars to tensors"
 requires-python = ">=3.9"
 
 [build-system]
